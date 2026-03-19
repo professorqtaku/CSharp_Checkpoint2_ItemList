@@ -30,7 +30,7 @@ namespace CSharp_Checkpoint2_ItemList
         private double GetInputAndParse (string field)
         {
             while (true) {
-                string input = GetInput("Price");
+                string input = GetInput(field: "Price");
                 bool isSuccess = double.TryParse(input, out double parsedValue);
                 if (!isSuccess)
                 {
@@ -54,7 +54,7 @@ namespace CSharp_Checkpoint2_ItemList
                 }
                 string input = Console.ReadLine()?.Trim() ?? string.Empty;
 
-                if(input.ToUpper() == "Q" && !isQuit)
+                if(!isQuit && input.ToUpper() == "Q")
                 {
                     BeforeQuit();
                     return ""; // This line will never be reached, but it's required to satisfy the return type.
@@ -81,9 +81,9 @@ namespace CSharp_Checkpoint2_ItemList
 
         private void ShowSecondaryMenu()
         {
+            MessageHandler.ShowMessage("To enter a new product - enter : \"P\" | To search for a product - enter : \"S\" | To quit - enter : \"Q\"", ConsoleColor.Blue);
             while (true)
             {
-                MessageHandler.ShowMessage("To enter a new product - enter : \"P\" | To search for a product - enter : \"S\" | To quit - enter : \"Q\"", ConsoleColor.Blue);
                 string input = GetInput(isQuit: true).ToUpper();
                 switch (input)
                 {
@@ -91,6 +91,7 @@ namespace CSharp_Checkpoint2_ItemList
                         ShowMenu();
                         return;
                     case "S":
+                        SearchMenu();
                         return;
                     case "Q":
                         Quit();
@@ -102,5 +103,22 @@ namespace CSharp_Checkpoint2_ItemList
             }
         }
 
+
+        private void SearchMenu()
+        {
+            string searchTerm = GetInput(message: "Enter a search term to find products by name:");
+
+
+            bool hasMatch = products.HasMatch(searchTerm);
+            if (!hasMatch)
+            {
+                MessageHandler.ShowMessage("No products found matching the search term.", ConsoleColor.Yellow);
+            }
+            else
+            {
+                products.ShowList(searchName: searchTerm, showTotal: false);
+            }
+            ShowSecondaryMenu();
+        }
     }
 }
