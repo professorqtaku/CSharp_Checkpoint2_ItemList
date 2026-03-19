@@ -6,7 +6,7 @@ namespace CSharp_Checkpoint2_ItemList.utils
 {
     public static class MessageHandler
     {
-        public static void ShowMessage(string message, ConsoleColor? color)
+        public static void ShowMessage(string message, ConsoleColor? color = null)
         {
             if (color != null)
             {
