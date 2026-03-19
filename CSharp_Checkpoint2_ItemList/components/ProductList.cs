@@ -20,14 +20,14 @@ namespace CSharp_Checkpoint2_ItemList.components
         public void ShowAllItems()
         {
             // Print table header
-            Console.WriteLine($"{"Category",-20} {"Name",-25} {"Price",-10}");
-            //Console.WriteLine(new string('-', 60)); // Separator line
+            Console.WriteLine(new string('-', 60)); // Separator line
+            MessageHandler.ShowMessage($"{"Category",-20} {"Name",-25} {"Price",-10}", ConsoleColor.Green);
 
-            // Print each item
             foreach (var product in products)
             {
-                Console.WriteLine($"{item.Category,-20} {item.Name,-25} {item.Price,-10 }");
+                Console.WriteLine($"{product.Category,-20} {product.Name,-25} {product.Price,-10 }");
             }
+            Console.WriteLine(new string('-', 60)); // Separator line
         }
     }
 }

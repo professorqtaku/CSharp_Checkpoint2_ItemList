@@ -18,7 +18,8 @@ namespace CSharp_Checkpoint2_ItemList
         {
             while (true)
             {
-                Console.WriteLine("To enter a new product - folow the steps | To quit - enter : \"Q\"");
+                Console.WriteLine(new string('-', 60)); // Separator line
+                MessageHandler.ShowMessage("To enter a new product - folow the steps | To quit - enter : \"Q\"", ConsoleColor.DarkYellow);
                 string category = GetInput("Category");
                 string name = GetInput("Product Name");
                 double price = GetInputAndParse("Price");
