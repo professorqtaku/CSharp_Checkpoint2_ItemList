@@ -8,7 +8,7 @@ namespace CSharp_Checkpoint2_ItemList
 {
     class App
     {
-        private ItemList itemList = new ItemList();
+        private ProductList products = new ProductList();
         public void Run()
         {
            ShowMenu();
@@ -16,13 +16,14 @@ namespace CSharp_Checkpoint2_ItemList
 
         private void ShowMenu()
         {
-            Console.WriteLine("To enter a new product - folow the steps | To quit - enter : \"Q\"");
-            string category = GetInput("Category");
-            string name = GetInput("Product Name");
-            double price = GetInputAndParse("Price");
-
-            itemList.AddItem(new Item(category, name, price));
-            itemList.ShowAllItems();
+            while (true)
+            {
+                Console.WriteLine("To enter a new product - folow the steps | To quit - enter : \"Q\"");
+                string category = GetInput("Category");
+                string name = GetInput("Product Name");
+                double price = GetInputAndParse("Price");
+                products.AddItem(new Product(category, name, price));
+            }
         }
 
         private double GetInputAndParse (string field)
@@ -41,21 +42,31 @@ namespace CSharp_Checkpoint2_ItemList
 
         private string GetInput(string field)
         {
-            string input = "";
-            do
+            while(true)
             {
                 Console.Write($"Enter a {field}: ");
-                input = Console.ReadLine()?.Trim() ?? string.Empty;
-                if (string.IsNullOrEmpty(input))
+                string input = Console.ReadLine()?.Trim() ?? string.Empty;
+
+                if(input.ToUpper() == "Q")
+                {
+                    Quit();
+                    return ""; // This line will never be reached, but it's required to satisfy the return type.
+                }
+                else if (string.IsNullOrEmpty(input))
                 {
                     MessageHandler.ShowError($"Cannot be empty or whitespace only. Please try again.");
+                    continue;
                 }
-            } while (string.IsNullOrEmpty(input));
-
-
-            return input; // Return as string if parsing is not required
+                return input;
+            }
         }
 
+        private void Quit()
+        {
+            products.ShowAllItems();
+
+            Environment.Exit(0);
+        }
 
     }
 }

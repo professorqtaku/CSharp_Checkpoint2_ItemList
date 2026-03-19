@@ -1,18 +1,20 @@
-﻿using System;
+﻿using CSharp_Checkpoint2_ItemList.utils;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace CSharp_Checkpoint2_ItemList.components
 {
-    class ItemList
+    class ProductList
     {
-        public List<Item> items {  get; set; } = new List<Item>();
+        public List<Product> products {  get; set; } = new List<Product>();
 
-        public ItemList() { }
+        public ProductList() { }
 
-        public void AddItem(Item item)
+        public void AddItem(Product item)
         {
-            items.Add(item);
+            products.Add(item);
+            MessageHandler.ShowMessage($"Item successfully added: {item.Name} ({item.Category}) - ${item.Price}", ConsoleColor.Green);
         }
 
         public void ShowAllItems()
@@ -22,7 +24,7 @@ namespace CSharp_Checkpoint2_ItemList.components
             //Console.WriteLine(new string('-', 60)); // Separator line
 
             // Print each item
-            foreach (var item in items)
+            foreach (var product in products)
             {
                 Console.WriteLine($"{item.Category,-20} {item.Name,-25} {item.Price,-10 }");
             }
