@@ -1,0 +1,2 @@
+# Guide
+Firstly, clone the project. If open with Visual Studio, select the .slnx file and open it, the whole project will open in the VS editor. Press run and the console app appear in a terminal console. 
