@@ -41,7 +41,7 @@ namespace CSharp_Checkpoint2_ItemList
             }
         }
 
-        private string GetInput(string field = "", string message = "", ConsoleColor color = ConsoleColor.White, bool isQuit = false)
+        private string GetInput(string field = "", string message = "", ConsoleColor color = ConsoleColor.White, Action? onQuit = null)
         {
             while(true)
             {
@@ -54,16 +54,23 @@ namespace CSharp_Checkpoint2_ItemList
                 }
                 string input = Console.ReadLine()?.Trim() ?? string.Empty;
 
-                if(!isQuit && input.ToUpper() == "Q")
-                {
-                    BeforeQuit();
-                    return ""; // This line will never be reached, but it's required to satisfy the return type.
-                }
-                else if (string.IsNullOrEmpty(input))
+                if (string.IsNullOrEmpty(input))
                 {
                     MessageHandler.ShowError($"Cannot be empty or whitespace only. Please try again.");
                     continue;
+                } else if (input.ToUpper() == "Q")
+                {
+                    if (onQuit != null)
+                    {
+                        onQuit();
+                    }
+                    else
+                    {
+                        BeforeQuit();
+                    }
+                    return ""; // This line will never be reached, but it's required to satisfy the return type.
                 }
+
                 return input;
             }
         }
@@ -84,7 +91,7 @@ namespace CSharp_Checkpoint2_ItemList
             MessageHandler.ShowMessage("To enter a new product - enter : \"P\" | To search for a product - enter : \"S\" | To quit - enter : \"Q\"", ConsoleColor.Blue);
             while (true)
             {
-                string input = GetInput(isQuit: true).ToUpper();
+                string input = GetInput(onQuit: Quit).ToUpper();
                 switch (input)
                 {
                     case "P":
